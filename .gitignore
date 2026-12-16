@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+build/
+install/
+log/
+*.egg-info/
+.runtime/
+
+# Model weights and machine-specific configuration
+models/
+*.task
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

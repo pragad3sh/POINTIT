@@ -1,0 +1,96 @@
+world:
+  package: turtlebot3_gazebo
+  path: worlds/turtlebot3_world.world
+gazebo:
+  state_update_rate_hz: 30.0
+  state_namespace: /gazebo
+  set_entity_state_remap: /pointit_gazebo_state/set_entity_state
+map:
+  package: turtlebot3_navigation2
+  path: map/map.yaml
+  frame: map
+  clearance_m: 0.30
+camera:
+  width: 1920
+  height: 1080
+  horizontal_fov_deg: 58.99
+  camera_x_m: 0.069
+  camera_y_m: -0.047
+  camera_height_m: 0.107
+  pitch_down_deg: -8.0
+  image_margin_fraction: 0.05
+vector:
+  min_range_m: 1.0
+  max_range_m: 3.0
+  min_origin_height_m: 0.8
+  max_origin_height_m: 1.6
+  min_down_angle_deg: 20.0
+  max_down_angle_deg: 70.0
+  arrow_length_m: 0.45
+  min_origin_camera_depth_m: 0.5
+  max_origin_camera_depth_m: 5.0
+  max_ray_length_m: 5.0
+  max_attempts: 10000
+robot:
+  model_name: turtlebot3_waffle
+  sdf_package: turtlebot3_gazebo
+  sdf_path: models/turtlebot3_waffle/model.sdf
+  base_height_m: 0.01
+  random_seed: 23614
+  settle_duration_s: 0.75
+  settle_speed_mps: 0.02
+  random_pose_attempts: 200
+  spawn_retry_period_s: 1.0
+mover:
+  mode: simple
+  nav2_action_name: navigate_to_pose
+  goal_tolerance_m: 0.15
+  linear_speed_mps: 0.18
+  angular_speed_rps: 0.55
+  turn_gain: 1.8
+  align_threshold_rad: 0.22
+  front_scan_angle_deg: 18.0
+  obstacle_stop_distance_m: 0.25
+  scan_timeout_s: 1.0
+  goal_timeout_s: 60.0
+  control_rate_hz: 15.0
+visuals:
+  arrow_shaft_radius_m: 0.012
+  arrowhead_length_m: 0.14
+  arrowhead_radius_m: 0.035
+  projection_segment_length_m: 0.20
+  projection_segment_radius_m: 0.008
+  origin_sphere_radius_m: 0.04
+  target_radius_m: 0.20
+  target_thickness_m: 0.012
+  hidden_z_m: -100.0
+  ground_offset_m: 0.008
+  color:
+    red: 1.0
+    green: 0.25
+    blue: 0.05
+    alpha: 1.0
+ros:
+  gazebo_reference_frame: world
+  spawn_entity_service: /spawn_entity
+  set_entity_state_service: /pointit_gazebo_state/set_entity_state
+  get_entity_state_service: /gazebo/get_entity_state
+  model_states_topic: /gazebo/model_states
+  scan_topic: /scan
+  cmd_vel_topic: /cmd_vel
+  initial_pose_topic: /initialpose
+  project_service: /pointit/sim/project
+  go_service: /pointit/sim/go
+  new_vector_service: /pointit/sim/new_vector
+  respawn_service: /pointit/sim/respawn
+  cancel_topic: /pointit/sim/cancel
+  goal_topic: /pointit/sim/goal
+  status_topic: /pointit/sim/status
+  mover_status_topic: /pointit/sim/mover_status
+  map_frame: map
+  initial_pose_variance_xy: 0.25
+  initial_pose_variance_yaw: 0.0685
+  manager_rate_hz: 10.0
+panel:
+  window_title: PointIt Sim
+  status_poll_ms: 100
